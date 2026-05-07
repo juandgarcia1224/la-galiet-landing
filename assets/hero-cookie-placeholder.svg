@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <!--
+    REEMPLAZAR: Sustituir por foto hero real de galleta La Galiet.
+    Formato recomendado: WebP, ~600x600px o 800x800px, optimizado con Squoosh o TinyPNG.
+    En index.html, buscar: hero-cookie-placeholder.svg y reemplazar src por el nombre del nuevo archivo.
+  -->
+
+  <!-- Fondo crema cálido -->
+  <rect width="600" height="600" fill="#F7EFE3"/>
+
+  <!-- Sombra suave de la galleta -->
+  <ellipse cx="300" cy="530" rx="190" ry="28" fill="#D4B483" opacity="0.35"/>
+
+  <!-- Galleta principal — cuerpo exterior -->
+  <circle cx="300" cy="290" r="218" fill="#C9924A"/>
+  <circle cx="300" cy="290" r="210" fill="#D4A055"/>
+
+  <!-- Borde texturizado (segmentos) -->
+  <circle cx="300" cy="290" r="210" fill="none" stroke="#B87E35" stroke-width="6" stroke-dasharray="18 8" stroke-dashoffset="4"/>
+
+  <!-- Interior de la galleta (masa) -->
+  <circle cx="300" cy="290" r="188" fill="#C08840"/>
+  <circle cx="300" cy="290" r="182" fill="#C99248"/>
+
+  <!-- Relleno visible en corte — círculo central más claro -->
+  <circle cx="300" cy="290" r="140" fill="#A06030"/>
+  <circle cx="300" cy="290" r="134" fill="#B06838"/>
+
+  <!-- Relleno de chocolate/crema -->
+  <ellipse cx="300" cy="290" rx="118" ry="112" fill="#3E2A20"/>
+  <ellipse cx="300" cy="288" rx="108" ry="102" fill="#4A3228"/>
+
+  <!-- Brillos del relleno -->
+  <ellipse cx="270" cy="256" rx="38" ry="22" fill="#5C4038" opacity="0.7"/>
+  <ellipse cx="340" cy="330" rx="28" ry="16" fill="#5C4038" opacity="0.5"/>
+
+  <!-- Chips / chispas de chocolate -->
+  <ellipse cx="230" cy="210" rx="14" ry="10" fill="#2A1810" transform="rotate(-20 230 210)"/>
+  <ellipse cx="370" cy="198" rx="12" ry="8" fill="#2A1810" transform="rotate(15 370 198)"/>
+  <ellipse cx="388" cy="340" rx="13" ry="9" fill="#2A1810" transform="rotate(-10 388 340)"/>
+  <ellipse cx="220" cy="360" rx="11" ry="8" fill="#2A1810" transform="rotate(25 220 360)"/>
+  <ellipse cx="300" cy="160" rx="10" ry="7" fill="#2A1810" transform="rotate(5 300 160)"/>
+  <ellipse cx="178" cy="290" rx="9" ry="7" fill="#2A1810" transform="rotate(-30 178 290)"/>
+  <ellipse cx="400" cy="270" rx="10" ry="7" fill="#2A1810" transform="rotate(12 400 270)"/>
+
+  <!-- Chispas doradas / caramelo -->
+  <ellipse cx="250" cy="380" rx="8" ry="5" fill="#D9A24C" transform="rotate(20 250 380)"/>
+  <ellipse cx="352" cy="190" rx="7" ry="5" fill="#D9A24C" transform="rotate(-15 352 190)"/>
+  <ellipse cx="410" cy="310" rx="6" ry="4" fill="#D9A24C" transform="rotate(8 410 310)"/>
+
+  <!-- Brillo superior de la galleta -->
+  <ellipse cx="246" cy="186" rx="58" ry="30" fill="white" opacity="0.12" transform="rotate(-25 246 186)"/>
+
+  <!-- Nota sobre reemplazo -->
+  <text x="300" y="574" font-family="sans-serif" font-size="11" fill="#A08060" text-anchor="middle" opacity="0.7">[ Reemplazar por foto real WebP de galleta ]</text>
+</svg>

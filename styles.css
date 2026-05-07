@@ -1,0 +1,1199 @@
+/* ============================================================
+   La Galiet Landing — styles.css
+   Mobile-first · Vanilla CSS · Sin frameworks
+   ============================================================ */
+
+/* ── 1. Variables y reset ───────────────────────────────── */
+:root {
+  /* Paleta auditoría final — más cálida y artesanal */
+  --cream:        #F5ECDC;
+  --cream-alt:    #FBF1DF;  /* alias = paper para retro-compatibilidad */
+  --paper:        #FBF1DF;
+  --butter:       #FFF8EC;
+
+  --petrol:       #14525F;
+  --petrol-2:     #1E6A78;
+
+  --choco:        #5A4434;
+
+  --caramel:      #D9A24C;
+  --caramel-deep: #B98532;
+
+  --line:         rgba(20, 82, 95, 0.14);
+  --line-warm:    rgba(185, 133, 50, 0.22);
+
+  /* Capas de petróleo para profundidad sin volverse oscuro */
+  --petrol-mist:   rgba(20, 82, 95, 0.045);   /* fondos muy sutiles */
+  --petrol-glass:  rgba(20, 82, 95, 0.10);    /* sombras y bordes suaves */
+  --petrol-edge:   rgba(20, 82, 95, 0.22);    /* bordes con más presencia */
+
+  /* Tonos del logo La Galiet (nude/beige rosado cálido) */
+  --nude:         #D4A78F;
+  --nude-soft:    #E8C9B5;
+
+  /* Aliases retro-compatibles */
+  --beige:        #D4B483;
+  --petroleum:    #14525F;
+  --gold:         #D9A24C;
+
+  /* Partners */
+  --rappi:        #FF4E1C;
+  --rappi-hover:  #E83F0F;
+  --rappi-dark:   #E83F0F;
+  --didi:         #FF7A1A;
+  --didi-hover:   #E86705;
+  --didi-dark:    #E86705;
+
+  /* Texto */
+  --text-main:    #5A4434;
+  --text-soft:    #7A604D;
+
+  /* Tokens varios */
+  --radius-btn:   28px;
+  --radius-card:  20px;
+  --max-w:        1180px;
+  --transition:   200ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── 2. Tipografía ──────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  line-height: 1.2;
+  color: var(--petrol);
+}
+
+h1 {
+  font-size: clamp(1.85rem, 5.2vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.8vw, 2.6rem);
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+p {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ── 3. Utilidades ──────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  /* Padding fluido: 16px en mobile angosto, hasta 32px en desktop */
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.section {
+  padding-block: 72px;
+}
+
+.section--alt {
+  background-color: var(--cream-alt);
+}
+
+/* Focus visible global — accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--petrol);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── 4. Botones partner ─────────────────────────────────── */
+/*
+  Sistema de botones:
+  - .btn-partner            → base (color, hover, focus, transition)
+  - .btn-partner--full      → grande con dot + eyebrow + nombre + microcopy + flecha
+  - .btn-partner--compact   → pequeño con dot + nombre (header desktop, mobile-bar)
+  - .btn-rappi / .btn-didi  → color de marca
+*/
+.btn-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--radius-btn);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background-color var(--transition), border-color var(--transition);
+}
+
+.btn-partner:hover  { transform: translateY(-2px); }
+.btn-partner:active { transform: translateY(0); }
+
+/* — Variante compact (header desktop / mobile-bar) — */
+.btn-partner--compact {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.95rem;
+  justify-content: center;
+}
+
+/* — Variante full (hero / cta-final) — */
+.btn-partner--full {
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 20px 14px 22px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.btn-partner--full .btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.btn-partner--full .btn-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.btn-partner--full .btn-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 1px;
+  line-height: 1.1;
+}
+
+.btn-partner--full .btn-micro {
+  font-size: 0.74rem;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+
+.btn-partner--full .btn-arrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-left: auto;
+  padding-left: 8px;
+  transition: transform var(--transition);
+}
+
+.btn-partner--full:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* — Dot decorativo — */
+.btn-dot {
+  background: currentColor;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.btn-partner--compact .btn-dot { width: 10px; height: 10px; }
+.btn-partner--full    .btn-dot { width: 14px; height: 14px; align-self: flex-start; margin-top: 6px; }
+
+.btn-dot--circle  { border-radius: 50%; }
+.btn-dot--rhombus { border-radius: 2px; transform: rotate(45deg); }
+
+/* — Color Rappi — */
+.btn-rappi {
+  background-color: var(--rappi);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(255, 78, 28, 0.28);
+}
+.btn-rappi:hover {
+  background-color: var(--rappi-dark);
+  box-shadow: 0 12px 28px rgba(255, 78, 28, 0.34);
+}
+
+/* — Color DiDi (sólido + borde sutil interno para diferenciarlo de Rappi) — */
+.btn-didi {
+  background-color: var(--didi);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(255, 122, 26, 0.28);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.btn-didi:hover {
+  background-color: var(--didi-dark);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 28px rgba(255, 122, 26, 0.34);
+}
+
+/* ── 5. Header / Navbar ─────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(245, 236, 220, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.site-logo {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.site-tag {
+  display: none; /* Oculto en mobile angosto, aparece desde 480px */
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--petrol);
+  padding: 6px 13px;
+  border-radius: 100px;
+  background-color: var(--petrol-mist);
+  border: 1px solid var(--petrol-edge);
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .site-tag { display: inline-block; }
+}
+
+.header-actions {
+  display: none; /* Se muestra sólo en desktop */
+}
+
+/* ── 6. Hero ────────────────────────────────────────────── */
+.hero {
+  padding-block: 24px 48px;
+  background-color: var(--cream);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Blobs radiales muy sutiles — caramel + petrol — para dar aire al hero */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.hero::before {
+  width: 460px;
+  height: 460px;
+  top: -140px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(217, 162, 76, 0.16), transparent 70%);
+}
+
+.hero::after {
+  width: 480px;
+  height: 480px;
+  bottom: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(20, 82, 95, 0.11), transparent 70%);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+/* Mobile: la foto va antes del texto para reforzar el antojo en el primer
+   pantallazo. En desktop se restablece el orden con flex row. */
+.hero-image-wrap { order: 1; }
+.hero-content    { order: 2; }
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--petrol);
+  background-color: var(--petrol-mist);
+  border: 1px solid var(--petrol-edge);
+  padding: 6px 13px;
+  border-radius: 100px;
+  align-self: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-eyebrow {
+    align-self: flex-start;
+  }
+}
+
+/* Pin decorativo dentro del eyebrow */
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--caramel-deep);
+}
+
+.hero-title {
+  max-width: 640px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  max-width: 520px;
+  color: var(--text-soft);
+  position: relative;
+}
+
+/* Hairline editorial bajo el subtítulo (gradiente petrol→caramel) */
+.hero-subtitle::after {
+  content: '';
+  display: block;
+  margin: 16px auto 0;
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--petrol-edge) 35%,
+    var(--caramel-deep) 70%,
+    transparent);
+}
+
+.hero-micro {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--beige);
+  font-style: italic;
+  max-width: 380px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  /* En mobile angosto (<480px) la foto se reduce para dejar los dos botones
+     del hero arriba de la barra fija inferior. */
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .hero-image-wrap {
+    max-width: 320px;
+  }
+}
+
+.hero-image-wrap::before {
+  /* Sombra cálida elíptica bajo la galleta */
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 28px;
+  background: radial-gradient(ellipse, rgba(20, 82, 95, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.hero-image-wrap::after {
+  /* Halo petróleo difuso detrás de la imagen — capa de profundidad de marca */
+  content: '';
+  position: absolute;
+  inset: -18% -18% -10% -18%;
+  background: radial-gradient(ellipse at 50% 55%,
+    rgba(20, 82, 95, 0.16) 0%,
+    rgba(20, 82, 95, 0.06) 35%,
+    transparent 70%);
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Forma orgánica que muta entre dos valores via heroMorph */
+  border-radius: 62% 38% 54% 46% / 48% 56% 44% 52%;
+  box-shadow: 0 24px 60px -22px rgba(20, 82, 95, 0.32),
+              0 6px 18px rgba(185, 133, 50, 0.08);
+  animation: heroFloat 7s ease-in-out infinite,
+             heroMorph 16s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes heroMorph {
+  0%, 100% { border-radius: 62% 38% 54% 46% / 48% 56% 44% 52%; }
+  50%       { border-radius: 54% 46% 60% 40% / 52% 48% 56% 44%; }
+}
+
+/* ── 7. Barra fija mobile ───────────────────────────────── */
+.mobile-bar {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background-color: rgba(255, 248, 236, 0.92);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-top: 2px solid var(--petrol-edge);
+  /* Padding-bottom respeta el safe-area-inset (notch / home-indicator iOS) */
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  gap: 10px;
+  box-shadow: 0 -10px 28px -10px rgba(20, 82, 95, 0.30);
+  /* Sólo visible en mobile */
+}
+
+/* Hairline caramel sobre el borde petrol — detalle editorial */
+.mobile-bar::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 2px;
+  background: var(--caramel-deep);
+}
+
+.mobile-bar .btn-partner {
+  flex: 1;
+  min-height: 56px;
+  font-size: 0.95rem;
+  padding-inline: 12px;
+  border-radius: var(--radius-btn);
+}
+
+/* Body suma el safe-area al padding-bottom para que la barra no tape el footer */
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ── 8. Promesas ────────────────────────────────────────── */
+.promises {
+  padding-block: 64px;
+  /* Fondo con tinte petróleo muy sutil para sumar profundidad */
+  background:
+    radial-gradient(ellipse at 0% 0%, var(--petrol-mist), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(217, 162, 76, 0.05), transparent 60%),
+    var(--cream);
+  position: relative;
+}
+
+/* Hairline editorial petrol→caramel arriba de la sección */
+.promises::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--petrol-edge), var(--caramel-deep), var(--petrol-edge), transparent);
+  opacity: 0.7;
+}
+
+.promises-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.promise-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 32px 22px 28px;
+  background-color: var(--paper);
+  border: 1px solid var(--petrol-glass);
+  border-top: 1px solid var(--line-warm);
+  border-radius: var(--radius-card);
+  /* Sombra mezcla frío-cálido */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 8px 22px -14px rgba(20, 82, 95, 0.20),
+    0 2px 6px rgba(185, 133, 50, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Acento superior editorial: barra petrol→caramel en el top */
+.promise-item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--petrol) 0%, var(--caramel-deep) 100%);
+  opacity: 0.65;
+}
+
+@media (hover: hover) {
+  .promise-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--petrol-edge);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 12px 28px -12px rgba(20, 82, 95, 0.28),
+      0 4px 10px rgba(185, 133, 50, 0.08);
+  }
+}
+
+.promise-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    rgba(217, 162, 76, 0.20) 0%,
+    rgba(20, 82, 95, 0.10) 100%);
+  border: 1px solid var(--line-warm);
+  color: var(--petrol);
+}
+
+.promise-icon svg {
+  width: 30px;
+  height: 30px;
+  color: inherit;
+}
+
+.promise-item h3 {
+  color: var(--petrol);
+  font-size: 1.1rem;
+}
+
+.promise-item p {
+  color: var(--choco);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 240px;
+}
+
+/* ── 9. Galería ─────────────────────────────────────────── */
+.gallery {
+  padding-block: 72px;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.gallery-header {
+  position: relative;
+}
+
+/* Mini hairline editorial sobre el H2 (label decorativo) */
+.gallery-header::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, var(--petrol), var(--caramel-deep));
+  border-radius: 2px;
+}
+
+.gallery-header h2 {
+  margin-bottom: 12px;
+  font-style: italic;
+  color: var(--petrol);
+}
+
+.gallery-header p {
+  max-width: 540px;
+  margin-inline: auto;
+  font-size: 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.gallery-card {
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--paper);
+  border: 1px solid var(--petrol-glass);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 14px 36px -16px rgba(20, 82, 95, 0.34),
+    0 4px 10px rgba(185, 133, 50, 0.08);
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1),
+              box-shadow 400ms ease,
+              border-color 400ms ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+
+@media (hover: hover) {
+  .gallery-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--petrol-edge);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 18px 46px -16px rgba(20, 82, 95, 0.42),
+      0 6px 14px rgba(185, 133, 50, 0.12);
+  }
+
+  .gallery-card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── 10. Bloque de marca — banda ligera, sin caja oscura ── */
+.brand-block {
+  /* Banda con tinte petróleo + caramelo, sin volverse maciza */
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--petrol-mist) 0%, transparent 65%),
+    linear-gradient(180deg,
+      transparent 0%,
+      rgba(217, 162, 76, 0.08) 50%,
+      transparent 100%);
+  padding-block: 80px;
+  text-align: center;
+  position: relative;
+}
+
+/* Bordes superior e inferior muy sutiles para enmarcar la banda */
+.brand-block::before,
+.brand-block::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(80%, 520px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--petrol-edge), transparent);
+}
+.brand-block::before { top: 0; }
+.brand-block::after  { bottom: 0; }
+
+.brand-block-inner {
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.brand-monogram {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(44px, 6.4vw, 60px);
+  line-height: 1;
+  margin-bottom: 28px;
+  display: block;
+  /* Gradient caramel→petrol para sumar identidad */
+  background: linear-gradient(135deg, var(--caramel-deep) 0%, var(--petrol-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--caramel-deep); /* fallback para navegadores sin background-clip */
+}
+
+.brand-hairline {
+  display: block;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--petrol-edge) 35%,
+    var(--caramel-deep) 65%,
+    transparent);
+  margin: 0 auto;
+}
+
+.brand-block p {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  line-height: 1.5;
+  color: var(--petrol);
+  margin: 24px auto;
+  max-width: 540px;
+}
+
+.brand-block .brand-year {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--caramel-deep);
+}
+
+.brand-signature {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 5px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--petrol);
+  background-color: var(--petrol-mist);
+  border: 1px solid var(--petrol-edge);
+  border-radius: 100px;
+}
+
+/* ── 11. CTA final ──────────────────────────────────────── */
+.cta-final {
+  padding-block: 80px;
+  /* Fondo con doble tinte: petrol a la izquierda + caramel a la derecha */
+  background:
+    radial-gradient(ellipse at 0% 100%, var(--petrol-mist) 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 0%, rgba(217, 162, 76, 0.08) 0%, transparent 55%),
+    var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hairline editorial superior */
+.cta-final::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--petrol-edge), var(--caramel-deep), var(--petrol-edge), transparent);
+}
+
+/* Mini accent rule sobre el H2 */
+.cta-final h2::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, var(--petrol), var(--caramel-deep));
+  border-radius: 2px;
+}
+
+.cta-final h2 {
+  color: var(--petrol);
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.cta-final-sub {
+  color: var(--choco);
+  font-size: 1.05rem;
+  max-width: 480px;
+  margin-inline: auto;
+  margin-bottom: 36px;
+}
+
+.cta-final-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+/* ── 12. Footer ─────────────────────────────────────────── */
+.site-footer {
+  background-color: var(--butter);
+  border-top: 2px solid var(--petrol-edge);
+  padding-block: 44px 32px;
+  text-align: center;
+  position: relative;
+}
+
+/* Hairline editorial inferior al borde superior */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: var(--caramel-deep);
+}
+
+.footer-logo {
+  height: 40px;
+  width: auto;
+  margin-inline: auto;
+  margin-bottom: 22px;
+  opacity: 0.9;
+  /* Logo en su color natural sobre fondo butter */
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+/* Links como pills suaves */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background-color: var(--cream);
+  border: 1px solid var(--petrol-edge);
+  border-radius: 100px;
+  color: var(--petrol);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.footer-links a:hover {
+  background-color: var(--petrol-mist);
+  border-color: var(--petrol);
+  color: var(--petrol-2);
+}
+
+/* Iconos de las pills usan currentColor para heredar el petrol */
+.footer-links a svg {
+  stroke: currentColor;
+}
+.footer-links a svg rect,
+.footer-links a svg circle,
+.footer-links a svg path {
+  stroke: currentColor;
+  fill: none;
+}
+.footer-links a svg circle:last-child,
+.footer-links a svg circle[fill] {
+  fill: currentColor;
+  stroke: none;
+}
+
+.footer-legal {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--choco);
+}
+
+/* "La Galiet · Bogotá" más visible en petrol */
+.footer-legal p:first-child {
+  color: var(--petrol);
+  font-weight: 600;
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+}
+
+/* Línea legal con menos peso */
+.footer-legal p + p {
+  opacity: 0.55;
+}
+
+.footer-legal p + p {
+  margin-top: 4px;
+}
+
+/* ── 13a. Responsive — Mobile mediano (galería en 2 col) ─── */
+@media (min-width: 560px) and (max-width: 767px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── 13b. Responsive — Tablet ───────────────────────────── */
+@media (min-width: 768px) {
+
+  /* Sticky bar y body padding-bottom se gestionan en su propio breakpoint
+     (880px) — handoff definitivo: la barra debe seguir visible en tabletas. */
+
+  /* Header con acciones */
+  .header-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .header-actions .btn-partner {
+    width: auto;
+    font-size: 0.88rem;
+    min-height: 44px;
+    padding: 0 18px;
+  }
+
+  /* Hero en tablet: columna centrada, foto más generosa */
+  .hero {
+    padding-block: 48px 64px;
+  }
+
+  .hero-inner {
+    max-width: 720px;
+    margin-inline: auto;
+    gap: 36px;
+  }
+
+  .hero-image-wrap {
+    max-width: 380px;
+  }
+
+  /* Promesas: 3 columnas */
+  .promises-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Galería: 3 columnas */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery-card img {
+    height: 280px;
+  }
+
+  /* Botones CTA lado a lado */
+  .hero-cta,
+  .cta-final-btns {
+    flex-direction: row;
+    max-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-cta .btn-partner,
+  .cta-final-btns .btn-partner {
+    width: auto;
+    min-width: 200px;
+    flex: 0 1 auto;
+  }
+}
+
+/* ── 13c. Sticky bar — visible hasta 879px, oculta desde 880px ─ */
+@media (min-width: 880px) {
+  .mobile-bar {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* ── 14a. Responsive — Desktop pequeño (1024-1279) ───────── */
+@media (min-width: 1024px) {
+
+  /* Hero dos columnas */
+  .hero {
+    padding-block: 64px 80px;
+  }
+
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 40px;
+    max-width: var(--max-w);
+  }
+
+  .hero-content {
+    align-items: flex-start;
+    flex: 1 1 0;
+    max-width: 540px;
+    order: 1;
+  }
+
+  .hero-cta {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  /* Hairline alineado a la izquierda en desktop (no centrado) */
+  .hero-subtitle::after {
+    margin-left: 0;
+    margin-right: auto;
+    background: linear-gradient(90deg,
+      var(--petrol-edge),
+      var(--caramel-deep) 60%,
+      transparent);
+  }
+
+  .hero-image-wrap {
+    max-width: 420px;
+    flex: 0 0 auto;
+    order: 2;
+  }
+
+  .gallery-card img {
+    height: 320px;
+  }
+}
+
+/* ── 14b. Responsive — Desktop grande (1280+) ────────────── */
+@media (min-width: 1280px) {
+  .hero {
+    padding-block: 88px 104px;
+  }
+
+  .hero-inner {
+    gap: 64px;
+  }
+
+  .hero-image-wrap {
+    max-width: 480px;
+  }
+
+  .hero-content {
+    max-width: 580px;
+  }
+}
+
+/* ── 15. Reveal on scroll ───────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+[data-delay="1"] { transition-delay:  80ms; }
+[data-delay="2"] { transition-delay: 160ms; }
+[data-delay="3"] { transition-delay: 240ms; }
+
+/* ── 16. Reducción de movimiento ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-img {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

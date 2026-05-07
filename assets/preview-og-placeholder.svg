@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!--
+    REEMPLAZAR: Imagen Open Graph para compartir en redes sociales.
+    Dimensiones: exactamente 1200x630px.
+    Formato recomendado: JPG o WebP (Facebook no renderiza bien SVG en OG).
+    En index.html, buscar og:image y reemplazar el content por la URL absoluta de la imagen real.
+  -->
+
+  <!-- Fondo crema -->
+  <rect width="1200" height="630" fill="#F7EFE3"/>
+
+  <!-- Banda decorativa izquierda -->
+  <rect x="0" y="0" width="480" height="630" fill="#3E2A20"/>
+
+  <!-- Galleta decorativa izquierda -->
+  <circle cx="240" cy="315" r="195" fill="#C9924A"/>
+  <circle cx="240" cy="315" r="188" fill="#D4A055"/>
+  <circle cx="240" cy="315" r="188" fill="none" stroke="#B87E35" stroke-width="6" stroke-dasharray="18 8"/>
+  <circle cx="240" cy="315" r="168" fill="#C08840"/>
+  <circle cx="240" cy="315" r="122" fill="#3E2A20"/>
+  <circle cx="240" cy="313" r="112" fill="#4A3228"/>
+  <ellipse cx="210" cy="278" rx="38" ry="22" fill="#5C4038" opacity="0.7"/>
+  <ellipse cx="175" cy="250" rx="12" ry="8" fill="#1A0E08" transform="rotate(-20 175 250)"/>
+  <ellipse cx="298" cy="238" rx="10" ry="7" fill="#1A0E08" transform="rotate(15 298 238)"/>
+  <ellipse cx="308" cy="365" rx="11" ry="8" fill="#1A0E08" transform="rotate(-8 308 365)"/>
+  <ellipse cx="162" cy="372" rx="9" ry="7" fill="#1A0E08" transform="rotate(22 162 372)"/>
+  <ellipse cx="108" cy="315" rx="9" ry="6" fill="#1A0E08" transform="rotate(-30 108 315)"/>
+  <ellipse cx="196" cy="152" rx="44" ry="22" fill="white" opacity="0.1" transform="rotate(-25 196 152)"/>
+
+  <!-- Contenido lado derecho -->
+  <!-- Tagline superior -->
+  <text x="580" y="168" font-family="Georgia, serif" font-size="18" fill="#D9A24C" letter-spacing="4">DESDE BOGOTÁ, COLOMBIA</text>
+
+  <!-- Nombre marca grande -->
+  <text x="575" y="280" font-family="Georgia, serif" font-size="88" font-weight="700" fill="#3E2A20" letter-spacing="-2">La Galiet</text>
+
+  <!-- Línea decorativa -->
+  <rect x="575" y="304" width="530" height="3" fill="#D9A24C" rx="2"/>
+
+  <!-- Promesa -->
+  <text x="580" y="358" font-family="Georgia, serif" font-size="28" fill="#3E2A20" font-style="italic">Las primeras galletas rellenas de Colombia.</text>
+
+  <!-- Sub texto -->
+  <text x="580" y="418" font-family="sans-serif" font-size="18" fill="#6B4E38">Pide por Rappi o DiDi — entrega a domicilio</text>
+
+  <!-- Chips decorativos pequeños -->
+  <circle cx="570" cy="490" r="14" fill="#D9A24C"/>
+  <circle cx="600" cy="490" r="10" fill="#D4B483"/>
+  <circle cx="626" cy="490" r="7" fill="#D9A24C" opacity="0.6"/>
+
+  <!-- Botones decorativos (no funcionales, solo visuales para la OG) -->
+  <rect x="575" y="510" width="200" height="52" rx="26" fill="#FF441F"/>
+  <text x="675" y="542" font-family="sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle">Pedir en Rappi</text>
+
+  <rect x="790" y="510" width="200" height="52" rx="26" fill="#FF7A00"/>
+  <text x="890" y="542" font-family="sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle">Pedir en DiDi</text>
+
+  <!-- URL -->
+  <text x="580" y="610" font-family="sans-serif" font-size="14" fill="#A08060" opacity="0.8">pedidos.lagaliet.com</text>
+</svg>

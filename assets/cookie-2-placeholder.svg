@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <!--
+    REEMPLAZAR: Foto de galleta #2 (ej: sabor arequipe / dulce de leche).
+    Formato recomendado: WebP, 480x480px, loading="lazy".
+  -->
+  <rect width="480" height="480" fill="#FFF9F0" rx="16"/>
+
+  <!-- Sombra -->
+  <ellipse cx="240" cy="430" rx="155" ry="22" fill="#D4B483" opacity="0.3"/>
+
+  <!-- Galleta exterior -->
+  <circle cx="240" cy="225" r="172" fill="#C9924A"/>
+  <circle cx="240" cy="225" r="165" fill="#DDB060"/>
+  <circle cx="240" cy="225" r="165" fill="none" stroke="#B87E35" stroke-width="5" stroke-dasharray="16 7"/>
+
+  <!-- Masa dorada -->
+  <circle cx="240" cy="225" r="148" fill="#D4A050"/>
+
+  <!-- Relleno arequipe / caramelo -->
+  <circle cx="240" cy="225" r="108" fill="#C07828"/>
+  <circle cx="240" cy="223" r="98" fill="#D08830"/>
+
+  <!-- Textura arequipe — vetas suaves -->
+  <ellipse cx="214" cy="196" rx="32" ry="20" fill="#E09840" opacity="0.55"/>
+  <ellipse cx="264" cy="248" rx="24" ry="14" fill="#B06820" opacity="0.45"/>
+
+  <!-- Chips de masa -->
+  <ellipse cx="172" cy="160" rx="12" ry="8" fill="#5A3820" transform="rotate(-20 172 160)"/>
+  <ellipse cx="298" cy="150" rx="10" ry="7" fill="#5A3820" transform="rotate(15 298 150)"/>
+  <ellipse cx="316" cy="274" rx="11" ry="8" fill="#5A3820" transform="rotate(-8 316 274)"/>
+  <ellipse cx="162" cy="280" rx="9" ry="7" fill="#5A3820" transform="rotate(22 162 280)"/>
+  <ellipse cx="136" cy="222" rx="9" ry="6" fill="#5A3820" transform="rotate(-30 136 222)"/>
+  <ellipse cx="320" cy="200" rx="8" ry="6" fill="#5A3820" transform="rotate(10 320 200)"/>
+
+  <!-- Brillo -->
+  <ellipse cx="194" cy="140" rx="44" ry="22" fill="white" opacity="0.14" transform="rotate(-25 194 140)"/>
+
+  <!-- Label sabor -->
+  <rect x="110" y="400" width="260" height="34" rx="17" fill="#3E2A20" opacity="0.85"/>
+  <text x="240" y="422" font-family="Georgia, serif" font-size="13" fill="#F7EFE3" text-anchor="middle" font-weight="600">Arequipe &amp; Nuez</text>
+</svg>
