@@ -38,3 +38,8 @@ yarn.lock
 .wrangler/
 dist/
 .cache/
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
